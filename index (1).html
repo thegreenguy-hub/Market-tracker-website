@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102238">
+<title>Market Tracker | Know the Market</title>
+<style>
+:root{--bg:#0b1727;--panel:#12243a;--panel2:#172d46;--line:#29415c;--text:#edf5ff;--muted:#a9bad0;--green:#45d6a1;--blue:#42b8d5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:var(--green)}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{background:#102238;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:13px;font-weight:800;letter-spacing:.04em}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#45d6a1,#2898c4);display:grid;place-items:center;color:#092033;font-size:26px}
+.brand small{display:block;color:var(--muted);font-weight:500;letter-spacing:0}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-weight:600}nav a:hover{color:var(--green)}
+.beta{border:1px solid #286e66;color:var(--green);padding:5px 12px;border-radius:30px;font-size:12px}
+.hero{padding:54px 0 34px}.eyebrow{color:var(--green);font-weight:800;letter-spacing:.13em;font-size:13px}
+h1{font-size:clamp(38px,6vw,62px);line-height:1.05;margin:12px 0 18px;max-width:760px}h1 span{color:var(--green)}
+.lead{font-size:19px;color:var(--muted);max-width:760px}
+section{padding:24px 0 34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}h2{font-size:25px;margin:0}h3{margin:0 0 8px}.sub{color:var(--muted);margin:4px 0 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.widget{min-height:390px}.widget.tape{min-height:90px;padding:10px}.tvbox{width:100%;min-height:360px}.tvbox iframe{max-width:100%}
+.notice{font-size:12px;color:var(--muted);margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.lesson p{color:var(--muted);margin-bottom:0}
+footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:13px}
+@media(max-width:700px){.top{align-items:flex-start;padding:14px 0;flex-direction:column}.grid,.cards{grid-template-columns:1fr}.hero{padding-top:38px}.widget{min-height:350px}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><div class="logo">M</div><div>MARKET TRACKER<small>Know the market. Learn the moves.</small></div><span class="beta">BETA</span></div>
+  <nav><a href="#dashboard">Dashboard</a><a href="#markets">Markets</a><a href="#learn">Learn</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="eyebrow">YOUR MARKET STARTING POINT</div>
+  <h1>Make sense of <span>the market.</span></h1>
+  <p class="lead">Follow the stocks you care about, explore market activity, and build investing knowledge one clear step at a time.</p>
+</section>
+
+<section id="dashboard">
+  <div class="section-head"><div><h2>Market at a glance</h2><p class="sub">Market data and charts provided by TradingView.</p></div></div>
+  <div class="panel tape">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+      {"symbols":[{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"NASDAQ:NDX","title":"Nasdaq 100"},{"proName":"DJ:DJI","title":"Dow Jones"},{"proName":"NASDAQ:AAPL","title":"Apple"},{"proName":"NASDAQ:MSFT","title":"Microsoft"},{"proName":"NASDAQ:NVDA","title":"NVIDIA"},{"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"en"}
+      </script>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+ <div class="section-head"><div><h2>Explore the markets</h2><p class="sub">Choose a market view and explore the symbols that interest you.</p></div></div>
+ <div class="grid">
+  <div class="panel widget">
+   <h3>Major market indexes</h3>
+   <div class="tvbox">
+    <div class="tradingview-widget-container">
+     <div class="tradingview-widget-container__widget"></div>
+     <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+     {"colorTheme":"dark","dateRange":"1D","showChart":true,"locale":"en","width":"100%","height":"340","isTransparent":true,"showSymbolLogo":true,"tabs":[{"title":"US Markets","symbols":[{"s":"FOREXCOM:SPXUSD","d":"S&P 500"},{"s":"NASDAQ:NDX","d":"Nasdaq 100"},{"s":"DJ:DJI","d":"Dow Jones"},{"s":"AMEX:IWM","d":"Russell 2000"}]}]}
+     </script>
+    </div>
+   </div>
+  </div>
+  <div class="panel widget">
+   <h3>Popular stocks</h3>
+   <div class="tvbox">
+    <div class="tradingview-widget-container">
+     <div class="tradingview-widget-container__widget"></div>
+     <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
+     {"width":"100%","height":"340","isTransparent":true,"colorTheme":"dark","locale":"en","showSymbolLogo":true,"symbolsGroups":[{"name":"Technology","symbols":[{"name":"NASDAQ:AAPL","displayName":"Apple"},{"name":"NASDAQ:MSFT","displayName":"Microsoft"},{"name":"NASDAQ:NVDA","displayName":"NVIDIA"},{"name":"NASDAQ:AMZN","displayName":"Amazon"},{"name":"NASDAQ:GOOGL","displayName":"Alphabet"}]}]}
+     </script>
+   </div>
+  </div>
+ </div>
+ <p class="notice">Quotes may be delayed depending on the exchange and data package. TradingView supplies the embedded market data; this site does not execute trades or provide personalized investment advice.</p>
+</section>
+
+<section id="learn">
+ <div class="section-head"><div><h2>Learn investing, one step at a time</h2><p class="sub">Plain-English starting points. Education, not promises.</p></div></div>
+ <div class="cards">
+  <article class="lesson"><h3>1. What is a stock?</h3><p>A stock represents a small ownership share in a company. Its market price can rise or fall as buyers and sellers react to expectations and new information.</p></article>
+  <article class="lesson"><h3>2. What is an index?</h3><p>An index tracks a group of investments to show how a particular part of the market is performing. The S&amp;P 500 is one widely followed example.</p></article>
+  <article class="lesson"><h3>3. Risk and diversification</h3><p>Investments can lose value. Spreading money across different companies and asset types can reduce the impact of one holding, but it cannot eliminate risk.</p></article>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Market Tracker · Independent educational project. Market data and embedded widgets are provided by TradingView. Nothing on this site is a recommendation to buy or sell a security.</div></footer>
+</body></html>
